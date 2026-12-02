@@ -291,7 +291,7 @@ function syncControls(on=busy){
   $('start').textContent=`Prepare a ${$('games').value}-game match`;
  }
 }
-async function show(t){stopContinuation();if(t==='studio'&&typeof showPersonalStudio==='function'){tab=t;head();await showPersonalStudio();return;}if(t==='references'){await showReferences();return;}await showBase(t);decorate();lock(busy);}
+async function show(t){stopContinuation();if(t==='paper'){tab=t;head();await showPaperMatch();return;}if(t==='studio'&&typeof showPersonalStudio==='function'){tab=t;head();await showPersonalStudio();return;}if(t==='references'){await showReferences();return;}await showBase(t);decorate();lock(busy);}
 function decorate(){
  if(tab==='play'){
   const panel=$('board').closest('.panel');panel.prepend(help('play-guide','Play as White','Click a piece and a highlighted destination. No separate start button is needed.'));

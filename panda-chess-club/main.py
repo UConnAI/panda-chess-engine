@@ -21,6 +21,10 @@ def make_server(port=4340,storage=None):
     trainer=Trainer(storage);trainer.personal=PersonalProject(storage);arena=Arena(storage,trainer);lock=threading.Lock()
     references=References(trainer,ROOT);trainer.references=references
     def post(route,a):
+        if route in ('paper/schedule','paper/position'):
+            from arena.paper_match import SCHEDULE, position
+            if route=='paper/schedule':return [{k:g[k] for k in ('opening','white')} for g in SCHEDULE['games']]
+            return position(a.get('game'),a.get('moves'),a.get('step') is True)
         if route=='project/profile':return trainer.personal.profile(a)
         if route=='project/bot':return trainer.personal.create(a)
         if route=='project/inspect':return trainer.personal.inspect(a)
@@ -99,6 +103,7 @@ def make_server(port=4340,storage=None):
                 if name in allowed:return self.send(200,allowed[name].read_bytes(),'text/plain; charset=utf-8')
                 return self.send(404,{'error':'Unknown game.'})
             files={'/take-home':'ui/take-home.html','/':'ui/index.html','/lecture':'ui/lecture.html','/app.js':'ui/app.js','/references.js':'ui/references.js','/common.js':'ui/common.js','/style.css':'ui/style.css','/provenance':'data/provenance.json'}
+            files['/paper-match.js']='ui/paper-match.js'
             files['/studio.js']='ui/studio.js'
             files['/continuation.js']='ui/continuation.js'
             files={route:path for route,path in files.items() if (ROOT/path).is_file()}

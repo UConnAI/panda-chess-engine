@@ -1,0 +1,166 @@
+{
+  "openings": {
+    "Italian": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "f8c5"
+    ],
+    "Sicilian": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4"
+    ],
+    "French": [
+      "e2e4",
+      "e7e6",
+      "d2d4",
+      "d7d5",
+      "b1c3",
+      "g8f6"
+    ],
+    "Caro Kann": [
+      "e2e4",
+      "c7c6",
+      "d2d4",
+      "d7d5",
+      "b1c3",
+      "d5e4"
+    ],
+    "Queens Gambit": [
+      "d2d4",
+      "d7d5",
+      "c2c4",
+      "e7e6",
+      "b1c3",
+      "g8f6"
+    ],
+    "Kings Indian": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "g7g6",
+      "b1c3",
+      "f8g7"
+    ],
+    "English": [
+      "c2c4",
+      "e7e5",
+      "b1c3",
+      "g8f6",
+      "g2g3",
+      "d7d5"
+    ],
+    "Reti": [
+      "g1f3",
+      "d7d5",
+      "g2g3",
+      "g8f6",
+      "f1g2",
+      "e7e6"
+    ]
+  },
+  "games": [
+    {
+      "opening": "Italian",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "7c69d47b122969fd30e9fd324afe2f0779bd5dcb5ba171852d2f6b429a7f2fde"
+    },
+    {
+      "opening": "Italian",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "f6bfeeb62a64f125c7cbcea2fa0ad11a18be1dd0f1b2d020b01f6c4c34f7c8dd"
+    },
+    {
+      "opening": "Sicilian",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "124330c265a65cb3b5209e2ad65ccc1587e97707a47a9abba73119d48abca0eb"
+    },
+    {
+      "opening": "Sicilian",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "7a02fcc9bcc06b9bccf79470d28c2c2b374f331c62b148c26c44aca6b74c2c8a"
+    },
+    {
+      "opening": "French",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "96e17869da3dbddea378cd9b8f6974ca866ec56b31287042c75dbfcf62a1ce72"
+    },
+    {
+      "opening": "French",
+      "white": "Material",
+      "result": "*",
+      "digest": "4f8a2e8fddf42b2f8aadf4445dc1734677b3073fbb599a9c79b185c0b67c0cac"
+    },
+    {
+      "opening": "Caro Kann",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "55e85ccc58316f3ad767f30835931422e1e2eb0bf9ac997f47daef89aecb3a9e"
+    },
+    {
+      "opening": "Caro Kann",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "fd6cdcb57efc376ffb21560f8f9bf15f877d7eeab925166d9b82c9e5e29b28e0"
+    },
+    {
+      "opening": "Queens Gambit",
+      "white": "MLP 64",
+      "result": "1/2-1/2",
+      "digest": "d2385228556e11c351b8f6f7912867dcb1ed51ffb4302509aaf00eac0988d15e"
+    },
+    {
+      "opening": "Queens Gambit",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "fb7f5229e3f8d02b61169bb53b61ef5f55face11857a0f604e89ddcbb722fce9"
+    },
+    {
+      "opening": "Kings Indian",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "699e559cdff24951616db8ce25deb137caab1c70352ca0133da02bd11bbe79bf"
+    },
+    {
+      "opening": "Kings Indian",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "b503cff489dcba3b80ef07afc82efa2ac4b381f6834157989f6e9b95b7a363fd"
+    },
+    {
+      "opening": "English",
+      "white": "MLP 64",
+      "result": "*",
+      "digest": "72de74c2fe6d4aee9e936bf3c400a5469d760be348b1c8365ec67f67bfe3c732"
+    },
+    {
+      "opening": "English",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "626600f8743eb899433eb3457db9ada371f47224a0d82d3bc8fdc4bfada9bf0e"
+    },
+    {
+      "opening": "Reti",
+      "white": "MLP 64",
+      "result": "0-1",
+      "digest": "1bada9c9f3b7391c19e839a7b799692577183932c7ddf5f5f6313a87297a1cff"
+    },
+    {
+      "opening": "Reti",
+      "white": "Material",
+      "result": "1-0",
+      "digest": "75a815e99f9cdb2dd22358b20c15869211aa2b62d6e608d93ad4b144ade7d749"
+    }
+  ]
+}
