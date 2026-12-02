@@ -1,7 +1,7 @@
 'use strict';
 (() => {
  const version=new URL(document.currentScript.src).search;
- const paper=new URLSearchParams(version).has('paper');
+ const paper=new URL(document.currentScript.src).searchParams.has('paper');
  const base=new URL('.',document.currentScript.src),pending=new Map();
  let worker,sequence=0,lockReady,releaseLock,deleting=false;
  function storageControls(){for(const id of ['delete-browser-data','choose-browser-data']){const button=document.getElementById(id);if(button)button.disabled=deleting||pending.size>0;}}
