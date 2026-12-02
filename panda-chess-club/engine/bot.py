@@ -3,6 +3,7 @@ from .board import chess
 from .evaluation import material,positional
 from .search import search
 from .personal import evaluate
+from . import course_evaluators
 
 def decide(board,kind,trainer,depth=3,budget=3000,pruning=True,ordering=True):
     if kind=='champion':kind=trainer.registry['champion']
@@ -20,6 +21,7 @@ def decide(board,kind,trainer,depth=3,budget=3000,pruning=True,ordering=True):
         return dict(move=move.uci() if move else None,san=board.san(move) if move else None,score=None,depth=0,requested_depth=0,nodes=0,evaluated=0,cutoffs=0,moves_skipped=0,seconds=0,candidates=[],pv=[move.uci()] if move else [],budget_hit=False,engine=kind)
     if kind.startswith('custom-'):
         w=trainer.personal.get(kind)['weights'];evaluator=lambda b:evaluate(b,w)
+    elif kind in course_evaluators.CHECKPOINTS:evaluator=course_evaluators.evaluator(kind)
     elif kind=='material':evaluator=material
     elif kind=='positional':evaluator=positional
     else:evaluator=trainer.get_network(kind).score

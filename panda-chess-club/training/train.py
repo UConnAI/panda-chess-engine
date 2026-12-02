@@ -2,6 +2,7 @@ import hashlib,json,random
 from pathlib import Path
 import numpy as np
 from engine.board import chess,board_state
+from engine.course_evaluators import CHECKPOINTS
 from .model import Network,encode
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -115,6 +116,7 @@ class Trainer:
         result=dict(models=self.registry['models'],deleted_models=self.registry.get('deleted_models',[]),champion=self.registry['champion'],ready=self.current is not None,test_exposed=self.registry['test_exposed'],counts={k:len(v) for k,v in self.rows.items()},architecture='782 → 32 tanh → 1 tanh; 25,089 trainable parameters')
         for key,folder in (('models',self.dir),('deleted_models',self.dir/'.trash')):
             result[key]=[dict(r,size_bytes=(folder/(r['id']+'.json')).stat().st_size) for r in result[key]]
+        result['course_evaluators']=list(CHECKPOINTS)
         personal=getattr(self,'personal',None)
         result['custom_bots']=personal.data['bots'] if personal else []
         if self.current:result.update({k:v for k,v in self.current.items() if k not in ('parameters',)});result['validation']=self.metrics('validation')

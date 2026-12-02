@@ -3,6 +3,7 @@ from pathlib import Path
 from engine.board import chess,replay,board_state
 import chess.pgn
 from engine.bot import decide
+from engine.course_evaluators import CHECKPOINTS
 from .elo import summarize
 
 def openings(pairs):
@@ -27,7 +28,7 @@ class Arena:
         if type(budget)is not int or budget not in (300,1000,3000):raise ValueError('Unknown arena budget.')
         if type(cap)is not int or cap not in (40,100,200):raise ValueError('Unknown move cap.')
         champion=self.trainer.registry['champion'];candidate=champion if candidate=='champion' else candidate;opponent=champion if opponent=='champion' else opponent
-        valid=['random','material','positional']+[r['id'] for r in self.trainer.registry['models']]
+        valid=['random','material','positional',*CHECKPOINTS]+[r['id'] for r in self.trainer.registry['models']]
         personal=getattr(self.trainer,'personal',None)
         if personal:valid += [b['id'] for b in personal.data['bots']]
         refs=getattr(self.trainer,'references',None)
