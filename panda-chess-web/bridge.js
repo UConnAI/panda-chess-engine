@@ -1,11 +1,13 @@
 'use strict';
 (() => {
  const version=new URL(document.currentScript.src).search;
+ const paper=new URLSearchParams(version).has('paper');
  const base=new URL('.',document.currentScript.src),pending=new Map();
  let worker,sequence=0,lockReady,releaseLock,deleting=false;
  function storageControls(){for(const id of ['delete-browser-data','choose-browser-data']){const button=document.getElementById(id);if(button)button.disabled=deleting||pending.size>0;}}
  function status(text){const node=document.getElementById('browser-status');if(node)node.textContent=text;}
  async function acquire(){
+  if(paper)return;
   if(!navigator.locks)throw Error('This browser needs Web Locks support. Use a current Chrome, Edge, Firefox or Safari browser.');
   lockReady??=new Promise((resolve,reject)=>{
    navigator.locks.request('panda-chess:'+base.pathname,{ifAvailable:true},async lock=>{
@@ -25,7 +27,7 @@
     if(message.progress){status(message.progress);return;}
     const item=pending.get(message.id);if(!item)return;
     pending.delete(message.id);storageControls();message.error?item.reject(Error(message.error)):item.resolve(message.result);
-    if(!pending.size)status(message.error?'Action failed · '+message.error:'Saved in this browser · export your work before clearing site data');
+    if(!pending.size)status(message.error?'Action failed · '+message.error:paper?'Ready':'Saved in this browser · export your work before clearing site data');
    };
    worker.onerror=()=>{for(const item of pending.values())item.reject(Error('Engine worker stopped. Reload to recover saved work.'));pending.clear();storageControls();status('Engine stopped. Reload to recover saved work.');};
   }

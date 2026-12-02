@@ -13,8 +13,11 @@ async function initialize(){
  const response=await fetch('engine.zip'+new URL(self.location.href).search);if(!response.ok)throw Error('Chess source download failed.');
  py.unpackArchive(new Uint8Array(await response.arrayBuffer()),'zip',{extractDir:'/app'});
  const storage='/panda-state/'+encodeURIComponent(new URL('.',self.location.href).pathname);
- py.FS.mkdirTree(storage);py.FS.mount(py.FS.filesystems.IDBFS,{},storage);
- try{await sync(true);}catch(error){throw Error('Browser storage is unavailable. Allow site storage or try another browser. '+error.message);}
+ py.FS.mkdirTree(storage);
+ if(!new URL(self.location.href).searchParams.has('paper')){
+  py.FS.mount(py.FS.filesystems.IDBFS,{},storage);
+  try{await sync(true);}catch(error){throw Error('Browser storage is unavailable. Allow site storage or try another browser. '+error.message);}
+ }
  py.globals.set('_storage',storage);
  await py.runPythonAsync("import sys\nsys.path.insert(0, '/app')\nimport browser_api\nbrowser_api.initialize(storage=_storage)");
  progress('Ready · work saves in this browser');

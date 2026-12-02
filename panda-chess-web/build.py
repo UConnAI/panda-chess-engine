@@ -60,6 +60,8 @@ from arena.tournament import Arena
     for path in ui_files:
         if path.suffix not in ('.html','.js','.css'):continue
         text = path.read_text(encoding='utf-8')
+        if path.name == 'index.html':
+            text = text.replace('<button data-tab="paper">Paper match</button>', '')
         if path.suffix=='.html':
             text=re.sub(r'(href|src)="/([^"#]*)"', lambda m: m[1]+'="'+({'':'./','lecture':'lecture.html','take-home':'take-home.html'}.get(m[2],m[2]))+'"',text)
             text=text.replace('</head>','<script src="bridge.js" defer></script></head>')
@@ -81,6 +83,15 @@ from arena.tournament import Arena
         (output/path.name).write_text(text,encoding='utf-8',newline='\n')
     for name in ('bridge.js','worker.js'):
         shutil.copyfile(ROOT/name, output/name)
+    paper_dir = output / 'paper'
+    paper_dir.mkdir(exist_ok=True)
+    paper = (ROOT/'paper.html').read_text(encoding='utf-8')
+    for asset in ('bridge.js', 'common.js', 'style.css', 'paper-match.js', 'free-arena.js'):
+        version = hashlib.sha256((output/asset if asset != 'free-arena.js' else ROOT/asset).read_bytes()).hexdigest()[:12]
+        query = '?paper=1&amp;v=' + ui_version if asset == 'bridge.js' else '?v=' + version
+        paper = paper.replace('"../' + asset + '"', '"../' + asset + query + '"')
+    (paper_dir/'index.html').write_text(paper, encoding='utf-8')
+    shutil.copyfile(ROOT/'free-arena.js', output/'free-arena.js')
     shutil.copyfile(SOURCE/'LICENSE.txt',output/'LICENSE.txt')
     (output/'.nojekyll').write_text('')
     (output/'provenance').write_bytes((SOURCE/'data/provenance.json').read_bytes())

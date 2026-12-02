@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper match and Stockfish arena</title>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../bridge.js"></script><script defer src="../common.js"></script>
+<script defer src="../paper-match.js"></script><script defer src="../free-arena.js"></script></head>
+<body><main><h1>Chess evaluation lab</h1>
+<nav class="tabs" aria-label="Match mode"><button id="reproduce" aria-pressed="true">Paper match</button><button id="compare" aria-pressed="false">Free arena · Stockfish</button></nav>
+<p id="browser-status" role="status"></p><div id="stage"></div>
+<section class="panel" id="free" hidden><h2>Play against Stockfish</h2>
+<p>Stockfish 17.1 Lite searches for 0.3 seconds per move. The course evaluator uses the club search at depth 2 with 1,000 nodes per move. Each game begins in the standard starting position.</p>
+<div class="controls"><label>Evaluator<select id="model"></select></label><label>Evaluator color<select id="side"><option>White</option><option>Black</option></select></label><button id="new-free">Start new game</button></div>
+<p id="players"></p><div id="free-board" class="board"></div><p id="free-status" role="status"></p>
+<div class="controls"><button id="one-free">Play one move</button><button id="run-free">Play automatically</button><button id="pause-free">Pause</button></div>
+</section></main></body></html>

@@ -36,6 +36,9 @@ def cached_stockfish(board):
 
 def stockfish_fen(path, data):
     """Find the external analysis needed before executing a synchronous action."""
+    if path == 'paper/stockfish':
+        board = a.replay(data.get('moves', []))
+        return None if board.is_game_over(claim_draw=True) else board.fen()
     if not a.references.unlocked:
         return None
     kind = data.get('kind', 'positional')
@@ -135,6 +138,13 @@ def delete_categories(categories):
     return dict(deleted=categories,storage=browser_storage())
 
 def request(path, data=None):
+    if path == 'paper/stockfish':
+        board = a.replay((data or {}).get('moves', []))
+        if board.is_game_over(claim_draw=True):
+            raise ValueError('Game is finished.')
+        decision = _stockfish[board.fen()]
+        board.push_uci(decision['move'])
+        return dict(board=a.board_state(board), search=decision)
     if path=='browser/storage':return browser_storage()
     if path=='browser/delete-categories':return delete_categories((data or {}).get('categories'))
     if path == 'download/project.zip': return download(False)
